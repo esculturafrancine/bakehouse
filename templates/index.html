@@ -1,1 +1,128 @@
 
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>BakeHouse | Bakery Management System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside id="sidebar">
+
+        <div class="brand">
+            🥐
+            <span>
+                BakeHouse
+                <small>BAKERY MANAGEMENT</small>
+            </span>
+        </div>
+
+        <nav id="nav"
+             aria-label="Main navigation">
+        </nav>
+
+        <footer>
+            Freshly baked. Simply managed.
+        </footer>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main>
+
+        <header>
+
+            <button type="button"
+                    id="toggle"
+                    aria-label="Toggle sidebar"
+                    aria-controls="sidebar"
+                    title="Toggle sidebar">
+                ☰
+            </button>
+
+            <span id="crumb">
+                Overview
+            </span>
+
+            <button type="button"
+                    id="theme"
+                    aria-label="Toggle theme"
+                    title="Switch theme">
+                ◐
+            </button>
+
+        </header>
+
+        <section id="content">
+
+            <div class="panel">
+                <h2>Welcome to BakeHouse</h2>
+                <p>Loading records...</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- CRUD MODAL -->
+
+    <dialog id="modal"
+            aria-labelledby="modalTitle">
+
+        <form id="editor">
+
+            <h2 id="modalTitle"></h2>
+
+            <div id="fields"></div>
+
+            <div class="actions">
+
+                <button type="button"
+                        id="cancel">
+                    Cancel
+                </button>
+
+                <button type="submit"
+                        id="save"
+                        class="primary">
+                    Save Record
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <!-- NOTIFICATIONS -->
+
+    <div id="toast"
+         role="status"
+         aria-live="polite"
+         aria-atomic="true">
+    </div>
+
+    <!-- JAVASCRIPT -->
+
+    <script
+        src="{{ url_for('static', filename='js/app.js') }}"
+        defer>
+    </script>
+
+</body>
+
+</html>

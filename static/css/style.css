@@ -1,1 +1,557 @@
 
+/* ==========================================
+   BAKEHOUSE - CARAMEL & VANILLA
+   ========================================== */
+
+:root {
+    --bg: #faf6ef;
+    --panel: #fffdf8;
+    --ink: #35251e;
+    --muted: #79675b;
+    --accent: #a85d37;
+    --line: #e9ded2;
+    --hero: #784329;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    font: 15px system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    display: flex;
+    min-height: 100vh;
+}
+
+body.dark {
+    --bg: #211b18;
+    --panel: #302722;
+    --ink: #fff1df;
+    --muted: #d0b9a6;
+    --accent: #c77c50;
+    --line: #4a3b32;
+    --hero: #68402c;
+}
+
+/* SIDEBAR */
+
+aside {
+    width: 250px;
+    flex-shrink: 0;
+    background: var(--panel);
+    border-right: 1px solid var(--line);
+    padding: 24px 16px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    transition: width 0.25s;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    display: flex;
+    gap: 10px;
+    font-size: 23px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.brand small {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 1.4px;
+    color: var(--muted);
+}
+
+nav {
+    display: grid;
+    gap: 8px;
+    margin-top: 45px;
+}
+
+nav button {
+    text-align: left;
+    white-space: nowrap;
+    border: 0;
+    display: flex;
+    gap: 14px;
+}
+
+nav button:hover {
+    transform: translateX(3px);
+}
+
+nav button.active,
+.primary {
+    background: var(--accent);
+    color: white;
+    border-color: transparent;
+}
+
+aside footer {
+    margin-top: auto;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+body.collapsed aside {
+    width: 72px;
+}
+
+body.collapsed aside span,
+body.collapsed aside footer,
+body.collapsed aside small {
+    display: none;
+}
+
+/* MAIN CONTENT */
+
+main {
+    flex: 1;
+    min-width: 0;
+    padding: 0 28px 35px;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    height: 76px;
+    border-bottom: 1px solid var(--line);
+}
+
+#theme {
+    margin-left: auto;
+}
+
+h1 {
+    font-size: 30px;
+    margin: 25px 0 8px;
+}
+
+h2 {
+    margin: 0 0 16px;
+}
+
+p {
+    color: var(--muted);
+}
+
+/* BUTTONS */
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--ink);
+    padding: 10px 14px;
+    border-radius: 10px;
+    transition:
+        transform 0.15s,
+        background 0.15s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    background: var(--line);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+/* HERO */
+
+.hero {
+    background: linear-gradient(
+        120deg,
+        var(--hero),
+        var(--accent)
+    );
+    color: #fff3df;
+    padding: 32px;
+    border-radius: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 24px 0;
+}
+
+.hero p {
+    color: #f5d6bd;
+}
+
+.hero strong {
+    font-size: 70px;
+}
+
+/* DASHBOARD METRICS */
+
+.metrics {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(155px, 1fr));
+    gap: 14px;
+    margin: 20px 0;
+}
+
+.panel,
+.metric {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 20px;
+}
+
+.panel {
+    margin-bottom: 20px;
+    box-shadow: 0 8px 30px #5b36100d;
+}
+
+.metric {
+    transition: transform 0.2s;
+    min-width: 0;
+}
+
+.metric:hover {
+    transform: translateY(-4px);
+}
+
+.metric b {
+    display: block;
+    font-size: 27px;
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+    color: var(--accent);
+}
+
+.metric span {
+    color: var(--muted);
+}
+
+/* TOOLBAR */
+
+.toolbar,
+.actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 18px 0;
+}
+
+.toolbar .primary {
+    margin-left: auto;
+}
+
+/* FORM INPUTS */
+
+input,
+select {
+    padding: 11px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--bg);
+    color: var(--ink);
+    max-width: 100%;
+}
+
+input:focus,
+select:focus,
+button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* DATA TABLES */
+
+.scroll {
+    overflow: auto;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    white-space: nowrap;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 13px;
+    border-bottom: 1px solid var(--line);
+}
+
+th {
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+td button {
+    padding: 6px 9px;
+    margin-right: 4px;
+}
+
+/* CRUD BUTTON COLORS */
+
+button[data-action="View"] {
+    color: #477ba9;
+    border-color: currentColor;
+}
+
+button[data-action="Edit"] {
+    color: #a67923;
+    border-color: currentColor;
+}
+
+button[data-action="Delete"] {
+    color: #c44545;
+    border-color: currentColor;
+}
+
+body.dark button[data-action="View"] {
+    color: #8dbce6;
+}
+
+body.dark button[data-action="Edit"] {
+    color: #e9b966;
+}
+
+body.dark button[data-action="Delete"] {
+    color: #f08080;
+}
+
+/* STATUS BADGES */
+
+.tag {
+    display: inline-block;
+    border-radius: 20px;
+    background: var(--line);
+    padding: 5px 10px;
+    font-size: 12px;
+}
+
+/* MODAL */
+
+dialog {
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    width: min(540px, 94vw);
+    max-height: 90vh;
+    padding: 25px;
+}
+
+dialog::backdrop {
+    background: #0007;
+    backdrop-filter: blur(3px);
+}
+
+dialog[open] {
+    animation: appear 0.2s ease;
+}
+
+@keyframes appear {
+
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#fields {
+    display: grid;
+    gap: 12px;
+}
+
+label {
+    display: grid;
+    gap: 5px;
+    font-size: 13px;
+}
+
+.actions {
+    justify-content: flex-end;
+}
+
+#estimate {
+    padding: 12px;
+    border: 1px dashed var(--accent);
+    border-radius: 10px;
+    color: var(--accent);
+}
+
+/* TOAST NOTIFICATIONS */
+
+#toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    max-width: 90vw;
+    background: var(--ink);
+    color: var(--panel);
+    padding: 14px 20px;
+    border-radius: 12px;
+    display: none;
+    z-index: 10;
+}
+
+dialog #toast {
+    position: sticky;
+    bottom: 0;
+    margin-top: 12px;
+}
+
+/* REPORT CHARTS */
+
+.bar {
+    height: 12px;
+    background: var(--accent);
+    border-radius: 8px;
+    min-width: 0;
+}
+
+.barrow {
+    display: grid;
+    grid-template-columns: 100px 1fr 65px;
+    gap: 10px;
+    align-items: center;
+    margin: 14px 0;
+}
+
+/* RESPONSIVE MOBILE DESIGN */
+
+@media (max-width: 700px) {
+
+    aside {
+        width: 72px;
+        padding: 18px 10px;
+    }
+
+    aside span,
+    aside footer,
+    aside small {
+        display: none;
+    }
+
+    body.collapsed aside {
+        width: 0;
+        padding: 0;
+        border: 0;
+        visibility: hidden;
+    }
+
+    main {
+        padding: 0 12px 20px;
+    }
+
+    .hero {
+        padding: 20px;
+    }
+
+    .hero strong {
+        font-size: 42px;
+    }
+
+    .toolbar .primary {
+        margin-left: 0;
+    }
+
+    .metrics {
+        grid-template-columns:
+            repeat(auto-fit, minmax(120px, 1fr));
+    }
+
+    .metric b {
+        font-size: 21px;
+    }
+
+    .toolbar input {
+        min-width: 0;
+        width: 100%;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* PRINTABLE REPORTS */
+
+@media print {
+
+    aside,
+    header,
+    .toolbar,
+    button,
+    #toast,
+    dialog {
+        display: none !important;
+    }
+
+    main {
+        padding: 0;
+    }
+
+    body {
+        display: block;
+        background: white;
+        color: black;
+    }
+
+    body.dark {
+        --bg: white;
+        --panel: white;
+        --ink: black;
+        --muted: #555;
+        --line: #ddd;
+    }
+
+    .panel {
+        border: 0;
+    }
+
+    .scroll {
+        overflow: visible;
+    }
+
+    table {
+        white-space: normal;
+    }
+
+    .panel,
+    .metric {
+        box-shadow: none;
+    }
+}
